@@ -1,0 +1,68 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const images = Array.from({ length: 8 }, (_, i) =>
+  baseUrl(`/assets/portrait-image-${i + 1}.jpg`)
+);
+---
+
+<div id='smooth-wrapper'>
+  <div id='smooth-content'>
+    <section class='panel plain'>
+      <h3>Scroll down for the Gallery</h3>
+    </section>
+
+    <section id='portfolio'>
+      <div class='container-fluid'>
+        <div class='horiz-gallery-wrapper'>
+          <div class='horiz-gallery-strip'>
+            {
+              images.map(src => (
+                <div class='project-wrap'>
+                  <img src={src} alt='' />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='panel plain'>
+      <h3>That's it!</h3>
+    </section>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const portfolio = document.getElementById('portfolio')!;
+  const horizontalSection: HTMLElement = portfolio.querySelector(
+    '.horiz-gallery-strip'
+  )!;
+
+  const pinSt = ScrollTrigger.create({
+    trigger: portfolio,
+    start: 'center center',
+    end: '+=150%',
+    pin: true
+  });
+
+  const horizontalSt = gsap.to(horizontalSection, {
+    scrollTrigger: {
+      scrub: true,
+      trigger: portfolio,
+      start: 'center bottom',
+      end: () => pinSt.end,
+      invalidateOnRefresh: true
+    },
+    x: () => window.innerWidth - horizontalSection.scrollWidth,
+    ease: 'none'
+  });
+
+  ScrollTrigger.refresh();
+</script>
