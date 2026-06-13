@@ -37,9 +37,7 @@ const images = Array.from({ length: 8 }, (_, i) =>
 <script>
   import gsap from 'gsap';
   import ScrollTrigger from 'gsap/ScrollTrigger';
-
   gsap.registerPlugin(ScrollTrigger);
-
   const portfolio = document.getElementById('portfolio')!;
   const horizontalSection: HTMLElement = portfolio.querySelector(
     '.horiz-gallery-strip'
